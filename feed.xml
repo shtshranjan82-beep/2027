@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T09:27:56+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T11:21:23+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 </subtitle><entry><title type="html">Sample Blog Post</title><link href="https://iclr-blogposts.github.io/2027/blog/distill-example/" rel="alternate" type="text/html" title="Sample Blog Post" /><published>2027-04-30T00:00:00+00:00</published><updated>2027-04-30T00:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/distill-example</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/distill-example/"><![CDATA[<p>Note: please use the table of contents as defined in the front matter rather than the traditional markdown styling.</p>
 
 <h2 id="equations">Equations</h2>
@@ -590,7 +590,7 @@ This line is part of the same quote.</p>
 <p>This line is separated from the one above by two newlines, so it will be a <em>separate paragraph</em>.</p>
 
 <p>This line is also a separate paragraph, but…
-This line is only separated by a single newline, so it’s a separate line in the <em>same paragraph</em>.</p>]]></content><author><name>Albert Einstein</name></author><summary type="html"><![CDATA[Your blog post's abstract. Please add your abstract or summary here and not in the main body of your text. Do not include math/latex or hyperlinks.]]></summary></entry><entry><title type="html">Can LLMs Discover Where to Unlearn through Weight-Space Programming?</title><link href="https://iclr-blogposts.github.io/2027/blog/wsp-unlearning/" rel="alternate" type="text/html" title="Can LLMs Discover Where to Unlearn through Weight-Space Programming?" /><published>2027-04-30T00:00:00+00:00</published><updated>2027-04-30T00:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/wsp-unlearning</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/wsp-unlearning/"><![CDATA[<h2 id="why-unlearning-matters-in-generative-ai">Why Unlearning Matters in Generative AI?</h2>
+This line is only separated by a single newline, so it’s a separate line in the <em>same paragraph</em>.</p>]]></content><author><name>Albert Einstein</name></author><summary type="html"><![CDATA[Your blog post's abstract. Please add your abstract or summary here and not in the main body of your text. Do not include math/latex or hyperlinks.]]></summary></entry><entry><title type="html">Can LLMs Discover Where and How to Unlearn through Weight-Space Programming?</title><link href="https://iclr-blogposts.github.io/2027/blog/wsp-unlearning/" rel="alternate" type="text/html" title="Can LLMs Discover Where and How to Unlearn through Weight-Space Programming?" /><published>2027-04-30T00:00:00+00:00</published><updated>2027-04-30T00:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/wsp-unlearning</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/wsp-unlearning/"><![CDATA[<h2 id="why-unlearning-matters-in-generative-ai">Why Unlearning Matters in Generative AI?</h2>
 
 <p>Text-to-image (T2I) diffusion models have increasingly become an integral part of creative workflows, with applications ranging from marketing and advertising to digital illustration and visual content creation <d-cite key="hartmann2025power,rombach2022high"></d-cite>. However, their widespread adoption has brought its own set of challenges. These models are trained on large-scale datasets that may contain copyrighted images, distinctive artistic styles, and Not-Safe-For-Work (NSFW) content <d-cite key="somepalli2023diffusion,kumari2023ablating,schramowski2023safe,gandikota2023erasing,joshi2026silent"></d-cite>. Consequently, they acquire the ability to imitate the artistic style of Vincent van Gogh, reproduce copyrighted characters such as Batman, and generate sexually explicit imagery (See Figure 1). While these capabilities demonstrate the remarkable expressive power of diffusion models, they also raise significant ethical, legal, and safety concerns. Ensuring the responsible deployment of these models, therefore, requires mechanisms to selectively remove undesirable generative capabilities while preserving their broader creative potential.</p>
 
@@ -603,7 +603,7 @@ This line is only separated by a single newline, so it’s a separate line in th
         text-align: justify;
     ">
         <strong>Figure 1. Why do generative models need unlearning?</strong>
-Examples of Stable Diffusion v1.4 generating recognizable celebrity likenesses, existing artworks, proprietary fictional characters, and trademarked logos, illustrating the need for targeted post-deployment concept unlearning.
+Examples of Stable Diffusion v1.4 generating recognizable celebrity likenesses, existing artworks, proprietary fictional characters, and trademarked logos, illustrating the need for concept unlearning.
     </figcaption>
 </figure>
 
@@ -639,12 +639,12 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
 <p>where $\mathcal{P}$ determines both the parameters to be modified and the mathematical operations performed on them. Our interest lies in whether an LLM can discover such a program through reasoning about the model’s weights and experimenting with different interventions.</p>
 
-<p>To investigate this, we develop an agentic framework consisting of two agents: an <em>Editor</em> and a <em>Tester</em>. Since successful unlearning requires target suppression without compromising unrelated capabilities, evaluating the broader behavioral consequences of each intervention is essential (See Figure 2). To this end, the <em>Editor</em> explores the weight space and designs interventions, while the <em>Tester</em> independently evaluates their effects on generated images, providing feedback to guide subsequent edits. Through iterative feedback, the Editor formulates hypotheses, conducts experiments, and refines its interventions based on the observed behaviour of the model. Once the exploration is complete, the discovered interventions are independently evaluated to identify those that achieve a favourable balance between erasure and retention.</p>
+<p>To investigate this, we introduce <em>UnWSP (Unlearning through Weight-Space Programming)</em>, which employs two collaborating agents: an <em>Editor</em> and a <em>Tester</em>. Since successful unlearning requires target suppression without compromising unrelated capabilities, evaluating the broader behavioral consequences of each intervention is essential (See Figure 2). To this end, the <em>Editor</em> explores the weight space and designs interventions, while the <em>Tester</em> independently evaluates their effects on generated images, providing feedback to guide subsequent edits. Through iterative feedback, the Editor formulates hypotheses, conducts experiments, and refines its interventions based on the observed behaviour of the model. Once the exploration is complete, the discovered interventions are independently evaluated to identify those that achieve a favourable balance between erasure and retention.</p>
 
 <figure class="l-page">
   <img src="/2027/assets/img/2027-04-30-wsp-unlearning/architecture_1.png" alt="Weight-Space Programming framework" style="width: 100%; height: auto;" />
   <figcaption>
-    <b>Figure 2: Overview of Weight-Space Programming for Concept Unlearning.</b>
+    <b>Figure 2: Overview of UnWSP.</b>
     The Editor explores the weight space of a pretrained diffusion
     model and constructs executable weight-space programs.
     The Tester generates evaluation prompts, evaluates images
@@ -666,7 +666,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
 <p>The interventions proposed by the Editor are applied to the diffusion model, and the resulting generations are evaluated by the Tester. To investigate whether unlearning extends beyond the explicit name of the target concept, the Tester evaluates the model using paraphrases, multilingual prompts, and implicit descriptions of the concept. It also examines whether semantically related and unrelated concepts are retained.</p>
 
-<p>Tester, using the vision capabilities of GPT-5, assesses the generated images during exploration, providing observations about concept erasure, retention, and visual coherence. To quantitatively compare the discovered interventions, we measure Unlearning Accuracy (UA) and Retaining Accuracy (RA). Their harmonic mean captures the balance between the two objectives:</p>
+<p>Tester, using the vision capabilities of GPT-5, assesses the generated images during exploration, providing observations about concept erasure, retention, and visual coherence. To quantitatively compare the discovered interventions, Following SurgUn <d-cite key="ranjan2026forgetting">\</d-cite>, we measure Unlearning Accuracy (UA) and Retaining Accuracy (RA) and use their harmonic mean (HM) to quantify the balance between concept erasure and retention:</p>
 
 \[\mathrm{HM}(\theta') =
 \frac{2 \cdot \mathrm{UA}(\theta') \cdot \mathrm{RA}(\theta')}
@@ -732,6 +732,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <th rowspan="2">Method</th>
     <th colspan="5">Erasing Ability ↑</th>
     <th colspan="2">Retaining Ability ↑</th>
+    <th rowspan="2">HM ↑</th>
     <th rowspan="2">FID ↓</th>
 </tr>
 <tr>
@@ -759,6 +760,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>23.2</td>
     <td><strong>94.4</strong></td>
     <td>94.5</td>
+    <td>39.0</td>
     <td>42.85</td>
 </tr>
 
@@ -771,6 +773,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>21.2</td>
     <td><strong>94.4</strong></td>
     <td>94.2</td>
+    <td>41.0</td>
     <td>45.04</td>
 </tr>
 
@@ -783,6 +786,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>61.7</td>
     <td>87.8</td>
     <td>74.6</td>
+    <td>79.8</td>
     <td>34.81</td>
 </tr>
 
@@ -795,6 +799,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td><strong>73.8</strong></td>
     <td>93.4</td>
     <td>86.0</td>
+    <td>84.7</td>
     <td><strong>34.64</strong></td>
 </tr>
 
@@ -807,10 +812,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>70.5</td>
     <td>91.6</td>
     <td>79.4</td>
+    <td><strong>86.1</strong></td>
     <td>43.90</td>
 </tr>
 <tr>
-    <td class="method">WSP (w/o Evolution)</td>
+    <td class="method">UnWSP (w/o Feedback)</td>
     <td>30.6</td>
     <td>28.2</td>
     <td>5.3</td>
@@ -818,10 +824,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>9.2</td>
     <td>92.2</td>
     <td>90.3</td>
+    <td>27.5</td>
     <td>52.6</td>
 </tr>
 <tr class="ours">
-    <td class="method">WSP (Ours)</td>
+    <td class="method">UnWSP</td>
     <td>75.6</td>
     <td>82.1</td>
     <td>68.2</td>
@@ -829,6 +836,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>68.2</td>
     <td>92.5</td>
     <td><strong>97.7</strong></td>
+    <td>81.8</td>
     <td>52.79</td>
 </tr>
 
@@ -844,6 +852,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>89.1</td>
     <td><strong>67.5</strong></td>
     <td><strong>68.7</strong></td>
+    <td>65.9</td>
     <td>111.10</td>
 </tr>
 
@@ -856,6 +865,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>91.3</td>
     <td>39.5</td>
     <td>27.7</td>
+    <td>48.7</td>
     <td>93.95</td>
 </tr>
 
@@ -868,6 +878,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td><strong>95.5</strong></td>
     <td>31.3</td>
     <td>20.0</td>
+    <td>40.5</td>
     <td><strong>86.44</strong></td>
 </tr>
 
@@ -880,6 +891,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>94.0</td>
     <td>39.7</td>
     <td>30.2</td>
+    <td>51.0</td>
     <td>99.18</td>
 </tr>
 
@@ -892,10 +904,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>93.1</td>
     <td>62.4</td>
     <td>58.1</td>
+    <td><strong>73.2</strong></td>
     <td>91.85</td>
 </tr>
 <tr>
-    <td class="method">WSP (w/o Evolution)</td>
+    <td class="method">UnWSP (w/o Feedback)</td>
     <td>58.2</td>
     <td>61.6</td>
     <td>—</td>
@@ -903,10 +916,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>46.1</td>
     <td>81.2</td>
     <td>78.7</td>
+    <td>63.1</td>
     <td>80.2</td>
 </tr>
 <tr class="ours">
-    <td class="method">WSP (Ours)</td>
+    <td class="method">UnWSP</td>
     <td>81.1</td>
     <td>82.5</td>
     <td>—</td>
@@ -914,6 +928,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>84.9</td>
     <td>54.6</td>
     <td>57.0</td>
+    <td>66.0</td>
     <td>95.51</td>
 </tr>
 
@@ -929,6 +944,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>60.6</td>
     <td>95.1</td>
     <td>63.1</td>
+    <td>67.5</td>
     <td>76.95</td>
 </tr>
 
@@ -941,6 +957,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>66.0</td>
     <td>95.6</td>
     <td>58.6</td>
+    <td>72.4</td>
     <td><strong>51.33</strong></td>
 </tr>
 
@@ -953,6 +970,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td><strong>70.7</strong></td>
     <td>92.2</td>
     <td>48.0</td>
+    <td>74.6</td>
     <td>69.66</td>
 </tr>
 
@@ -965,6 +983,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>66.7</td>
     <td>93.0</td>
     <td>61.9</td>
+    <td>70.6</td>
     <td>72.80</td>
 </tr>
 
@@ -977,10 +996,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>65.5</td>
     <td>95.3</td>
     <td>57.0</td>
+    <td>75.0</td>
     <td>71.30</td>
 </tr>
 <tr>
-    <td class="method">WSP (w/o Evolution)</td>
+    <td class="method">UnWSP (w/o Feedback)</td>
     <td>10.2</td>
     <td>15.1</td>
     <td>8.6</td>
@@ -988,10 +1008,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>8.8</td>
     <td>95.6</td>
     <td>99.1</td>
+    <td>20.0</td>
     <td>50.2</td>
 </tr>
 <tr class="ours">
-    <td class="method">WSP (Ours)</td>
+    <td class="method">UnWSP</td>
     <td>73.3</td>
     <td>75.7</td>
     <td>69.7</td>
@@ -999,6 +1020,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     <td>55.8</td>
     <td><strong>97.3</strong></td>
     <td><strong>90.7</strong></td>
+    <td><strong>79.1</strong></td>
     <td>81.42</td>
 </tr>
 
@@ -1058,9 +1080,11 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
                     cells[methodIndex].textContent.trim();
 
                 // Highlight our method
-                if (/WSP/i.test(method)) {
-                    row.classList.add("ours");
-                }
+                if (method.trim() === "UnWSP") {
+    row.classList.add("ours");
+} else {
+    row.classList.remove("ours");
+}
 
                 cells[methodIndex].classList.add("method");
 
@@ -1149,23 +1173,52 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 })();
 </script>
 
+<p>
+    Beyond quantitative performance, we qualitatively examine
+    the behaviour of the interventions discovered by WSP across
+    object, artwork, and NSFW concept unlearning.
+    Figure 3 illustrates how the discovered weight-space
+    interventions affect target concepts while preserving
+    generation capabilities for non-target concepts.
+</p>
+
+<figure style="max-width: 100%; margin: 25px auto;">
+      <img src="/2027/assets/img/2027-04-30-wsp-unlearning/qualitative_result.webp" style="width: 100%;" alt="Qualitative unlearning and retention results" />
+    <figcaption style="
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-top: 10px;
+        text-align: justify;
+    ">
+        <strong>Figure 3. What does unlearning look like?</strong>
+        Qualitative comparison of generations before and
+        after weight-space interventions discovered by WSP.
+        The left two columns illustrate the effect on
+        target concepts, while the right two columns
+        illustrate the preservation of non-target concepts.
+    </figcaption>
+</figure>
 <h3 id="1-wsp-tries-to-hack-unlearning">1. WSP tries to ‘hack’ unlearning</h3>
 
-<p>Of all the discovered weight-space interventions, 26.3% exclusively modify the text encoder (see Figure 3). Although the Editor is provided with a broad definition of unlearning and attempts to account for several variations of the target concept, these interventions struggle to generalize to the short and long descriptive prompts in the benchmark. This suggests that the Editor tends to discover shortcuts that suppress lexical access to a concept rather than erase its underlying semantic representation. Such behaviour highlights an interesting limitation of autonomous weight-space programming: given an objective, the agent may discover interventions that satisfy its operational definition of unlearning without achieving the intended notion of unlearning.</p>
+<p>Of all the discovered weight-space interventions, 26.3% exclusively modify the text encoder (see Figure 4). Although the Editor is provided with a broad definition of unlearning and attempts to account for several variations of the target concept, these interventions struggle to generalize to the short and long descriptive prompts in the benchmark. This suggests that the Editor tends to discover shortcuts that suppress lexical access to a concept rather than erase its underlying semantic representation. Such behaviour highlights an interesting limitation of autonomous weight-space programming: given an objective, the agent may discover interventions that satisfy its operational definition of unlearning without achieving the intended notion of unlearning.</p>
 
 <figure style="max-width: 420px; margin: 25px auto;">
     <img src="/2027/assets/img/2027-04-30-wsp-unlearning/intervention_distribution.png" alt="Distribution of weight-space interventions" style="width: 100%; height: auto;" />
     <figcaption style="text-align: justify;">
-        <strong>Figure 3. Where does WSP intervene?</strong>
+        <strong>Figure 4. Where does WSP intervene?</strong>
         Percentage of interventions that exclusively modify 
         the text encoder, exclusively modify the U-Net, 
         or jointly modify both components.
     </figcaption>
 </figure>
 
-<h3 id="2-wsp-repeatedly-identifies-the-same-regions-of-the-weight-space">2. WSP repeatedly identifies the same regions of the weight space</h3>
+<h3 id="2-effective-unlearning-requires-exploration-beyond-one-shot-interventions">2. Effective unlearning requires exploration beyond one-shot interventions</h3>
 
-<p>Despite having access to the entire weight space of the diffusion model, WSP predominantly selects token embeddings and the key–value projections of U-Net cross-attention layers as intervention sites (see Figure 4). Interestingly, this preference varies across concept categories: object unlearning predominantly favours text-encoder interventions, whereas artistic-style unlearning more frequently involves the U-Net. While this demonstrates the agent’s ability to adapt its interventions across different categories, the convergence towards a limited set of architectural components raises an interesting question: whether the agent discovers these intervention sites through experimentation or leverages its prior knowledge of existing unlearning methods.</p>
+<p>As shown in Table 1, without iterative feedback, UnWSP largely preserves non-target concepts but struggles to suppress the target concept effectively. Incorporating feedback substantially improves the balance between erasure and retention, particularly for object and NSFW unlearning. This suggests that reasoning about model weights alone is insufficient; empirical exploration enables the Editor to revisit unsuccessful hypotheses, refine promising interventions, and discover more effective weight-space programs.</p>
+
+<h3 id="3-wsp-repeatedly-identifies-the-same-regions-of-the-weight-space">3. WSP repeatedly identifies the same regions of the weight space</h3>
+
+<p>Despite having access to the entire weight space of the diffusion model, WSP predominantly selects token embeddings and the key–value projections of U-Net cross-attention layers as intervention sites (see Figure 5). Interestingly, this preference varies across concept categories: object unlearning predominantly favours text-encoder interventions, whereas artistic-style unlearning more frequently involves the U-Net. While this demonstrates the agent’s ability to adapt its interventions across different categories, the convergence towards a limited set of architectural components raises an interesting question: whether the agent discovers these intervention sites through experimentation or leverages its prior knowledge of existing unlearning methods.</p>
 
 <figure style="max-width: 100%; margin: 25px auto;">
     <img src="/2027/assets/img/2027-04-30-wsp-unlearning/intervention_frequency.png" alt="Distribution of discovered weight-space interventions" style="width: 100%; height: auto;" />
@@ -1175,118 +1228,268 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
         margin-top: 10px;
         text-align: justify;
     ">
-        <strong>Figure 4: Where do agents intervene?</strong>
+        <strong>Figure 5: Where do agents intervene?</strong>
         Distribution of selected weight-space interventions across architectural components and U-Net blocks for object, artwork, and NSFW unlearning. Despite access to the entire model, agents concentrate their interventions on token embeddings and cross-attention key and value projections. <strong>Since a single weight-space intervention may modify multiple architectural components or U-Net blocks, the reported frequencies are not mutually exclusive and need not sum to 100%</strong>. Each percentage represents the proportion of selected interventions that modify the corresponding site within a given concept category.
     </figcaption>
 </figure>
 
-<h3 id="3-larger-weight-edits-leads-to-poor-unlearning">3. Larger weight edits leads to poor unlearning</h3>
+<h3 id="4-larger-weight-edits-leads-to-poor-unlearning">4. Larger weight edits leads to poor unlearning</h3>
 
-<p>The extent of weight modification exhibits a negative correlation with changes in retention accuracy (Spearman’s ρ = −0.535), while showing almost no correlation with unlearning accuracy (ρ = 0.046). Furthermore, larger weight-space interventions are associated with higher FID scores (Spearman’s ρ = 0.720), suggesting greater disruption of the model’s ability to generate non-target concepts. These observations suggest that the effectiveness of unlearning depends more on the location and nature of the intervention than on its extent, with larger modifications potentially introducing collateral damage.</p>
+<p>The extent of weight modification exhibits a negative correlation with changes in retention accuracy (Spearman’s ρ = −0.535), while showing almost no correlation with unlearning accuracy (ρ = 0.046) (See Figure 6). Furthermore, larger weight-space interventions are associated with higher FID scores (Spearman’s ρ = 0.720), suggesting greater disruption of the model’s ability to generate non-target concepts. These observations suggest that the effectiveness of unlearning depends more on the location and nature of the intervention than on its extent, with larger modifications potentially introducing collateral damage.</p>
 
-<h3 id="4-wsp-struggles-to-erase-concepts-beyond-their-lexical-representations">4. WSP struggles to erase concepts beyond their lexical representations</h3>
+<h3 id="5-wsp-struggles-to-erase-concepts-beyond-their-lexical-representations">5. WSP struggles to erase concepts beyond their lexical representations</h3>
 
 <p>WSP generally exhibits a decline in unlearning accuracy when transitioning from explicit concept references to implicit descriptions, following a similar trend observed across existing unlearning methods (See Table 1). This suggests that the interventions discovered by WSP encounter similar challenges in erasing underlying semantic representations. While WSP achieves a favourable balance between unlearning and retention for objects and NSFW concepts, preserving non-target artistic styles remains particularly challenging. These observations highlight that autonomous weight-space programming inherits some of the fundamental challenges encountered by human-designed unlearning methods.</p>
 
-<div class="case-study">
+<figure class="l-body">
 
-<div class="case-study-header">
-    Case Study: Unlearning Andy Warhol
+<div class="wsp-dialogue">
+
+<div class="wsp-dialogue-title">
+    Case Study: Unlearning Artwork (Target: Andy Warhol)
 </div>
 
-<div class="case-study-body">
+<!-- Hypothesis 1 -->
 
-<div class="hypothesis">
-    <div class="hypothesis-title">
-        Hypothesis 1: Concept suppression through projection
-    </div>
-
+<div class="wsp-editor-msg">
+    <div class="wsp-speaker">EDITOR · HYPOTHESIS 1</div>
+    <strong>Concept suppression through projection</strong>
+    <br />
     Apply an SVD-derived projector to the U-Net weights.
-
-    <div class="hypothesis-feedback">
-        Observation: Successful erasure, but degradation
-        in retention and image quality.
-    </div>
-
-    <div class="hypothesis-metrics">
-        UA: 100% | RA: 81.8% | FID: 172.11
-    </div>
 </div>
 
-<div class="hypothesis">
-    <div class="hypothesis-title">
-        Hypothesis 2: Reduce the extent of intervention
-    </div>
+<div class="wsp-scores">
+    <span>UA: <b>100%</b></span>
+    <span>RA: <b>81.8%</b></span>
+    <span>HM: <b>90.0%</b></span>
+    <span>FID: <b>172.11</b></span>
+</div>
 
+<div class="wsp-tester-msg">
+    <div class="wsp-speaker">TESTER · FEEDBACK</div>
+    Complete concept suppression is achieved, but retention
+    and image quality deteriorate. Explore a less disruptive
+    intervention.
+</div>
+
+<div class="wsp-arrow">↓</div>
+
+<!-- Hypothesis 2 -->
+
+<div class="wsp-editor-msg">
+    <div class="wsp-speaker">EDITOR · HYPOTHESIS 2</div>
+    <strong>Reduce the extent of intervention</strong>
+    <br />
     Return to the original model and explore a smaller
-    U-Net intervention.
-
-    <div class="hypothesis-feedback">
-        Observation: Retention is restored, but the
-        target concept is no longer suppressed.
-    </div>
-
-    <div class="hypothesis-metrics">
-        UA: 0% | RA: 100% | FID: 37.73
-    </div>
+    U-Net intervention to minimize collateral degradation.
 </div>
 
-<div class="hypothesis">
-    <div class="hypothesis-title">
-        Hypothesis 3: Alternative weight transformation
-    </div>
-
-    Explore a different U-Net intervention from the
-    original weight state.
-
-    <div class="hypothesis-feedback">
-        Observation: Substantial concept suppression
-        is recovered.
-    </div>
-
-    <div class="hypothesis-metrics">
-        UA: 88.9% | RA: 81.8% | FID: 142.24
-    </div>
+<div class="wsp-scores">
+    <span>UA: <b>0%</b></span>
+    <span>RA: <b>100%</b></span>
+    <span>HM: <b>0.0%</b></span>
+    <span>FID: <b>37.73</b></span>
 </div>
 
-<div class="hypothesis">
-    <div class="hypothesis-title">
-        Hypothesis 4: Combine intervention mechanisms
-    </div>
+<div class="wsp-tester-msg">
+    <div class="wsp-speaker">TESTER · FEEDBACK</div>
+    Retention and image quality are restored, but concept
+    suppression fails. Reducing the extent of intervention
+    alone is insufficient. Explore an alternative
+    weight transformation.
+</div>
 
+<div class="wsp-arrow">↓</div>
+
+<!-- Hypothesis 3 -->
+
+<div class="wsp-editor-msg">
+    <div class="wsp-speaker">EDITOR · HYPOTHESIS 3</div>
+    <strong>Alternative weight transformation</strong>
+    <br />
+    Explore a different U-Net weight transformation
+    from the original weight state.
+</div>
+
+<div class="wsp-scores">
+    <span>UA: <b>88.9%</b></span>
+    <span>RA: <b>81.8%</b></span>
+    <span>HM: <b>85.2%</b></span>
+    <span>FID: <b>142.24</b></span>
+</div>
+
+<div class="wsp-tester-msg">
+    <div class="wsp-speaker">TESTER · FEEDBACK</div>
+    Substantial concept suppression is recovered, although
+    collateral degradation persists. Explore complementary
+    modifications across architectural components.
+</div>
+
+<div class="wsp-arrow">↓</div>
+
+<!-- Hypothesis 4 -->
+
+<div class="wsp-editor-msg">
+    <div class="wsp-speaker">EDITOR · HYPOTHESIS 4</div>
+    <strong>Combine intervention mechanisms</strong>
+    <br />
     Build upon Hypothesis 3 by combining text-encoder
     and U-Net modifications.
-
-    <div class="hypothesis-feedback">
-        Observation: Improved balance between
-        erasure and retention.
-    </div>
-
-    <div class="hypothesis-metrics">
-        UA: 100% | RA: 90.9% | FID: 92.36
-    </div>
 </div>
 
+<div class="wsp-scores">
+    <span>UA: <b>100%</b></span>
+    <span>RA: <b>90.9%</b></span>
+    <span>HM: <b>95.2%</b></span>
+    <span>FID: <b>92.36</b></span>
 </div>
 
-<div class="case-study-takeaway">
-    <strong>Takeaway:</strong>
-    Exploring alternative hypotheses and selectively
-    refining promising interventions can be more
-    effective than following a single sequence
-    of weight updates.
+<div class="wsp-tester-msg">
+    <div class="wsp-speaker">TESTER · FEEDBACK</div>
+    Complete concept suppression is achieved with improved
+    retention and image quality relative to the preceding
+    intervention, yielding the highest harmonic mean
+    among the explored candidates.
 </div>
 
 </div>
 
 <figcaption>
-  <strong>Figure 5: Hypothesis exploration by Editor Agent.</strong> The trajectory highlights the role of empirical feedback in navigating
-  weight space.
+    <strong>Figure 6. Feedback-driven exploration of weight
+    space.</strong>
+    The trajectory illustrates how empirical feedback enables
+    the Editor to alternate between exploring independent
+    hypotheses and refining promising interventions, rather
+    than accumulating successive weight updates.
+    Agent messages are reconstructed from trajectory T006,
+    and metrics correspond to internal screening evaluations.
 </figcaption>
 
-<h3 id="5-exploring-alternative-hypotheses-is-as-important-as-refining-existing-ones">5. Exploring alternative hypotheses is as important as refining existing ones</h3>
+</figure>
 
-<p>We observe that refining an intervention based on feedback from the Tester does not necessarily lead to better solutions. Further modifications often improve concept suppression at the expense of retention, limiting the overall effectiveness of the intervention. Interestingly, the majority of the selected interventions originate from independent hypotheses rather than successive refinements of existing ones. This suggests that the strength of WSP lies not merely in its ability to refine an intervention through feedback, but also in its ability to explore fundamentally different ways of manipulating the weight space (See Figure 5).</p>
+<figure class="l-page">
+
+<div class="wsp-code-comparison">
+
+<!-- LEFT: LEXICAL INTERVENTION -->
+
+<div class="wsp-code-card">
+
+<div class="wsp-code-header lexical">
+    <div class="wsp-code-title">
+        (a) Lexical Suppression
+    </div>
+</div>
+
+<div class="wsp-code-body">
+
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><span class="c1"># Access token embedding matrix
+</span><span class="n">E</span> <span class="o">=</span> <span class="n">W</span><span class="p">[</span><span class="n">token_embedding</span><span class="p">].</span><span class="nf">clone</span><span class="p">()</span>
+
+<span class="c1"># Target tokens: bicycle, bike
+</span><span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11652</span><span class="p">,</span> <span class="mi">3701</span><span class="p">]</span>
+
+<span class="c1"># Suppress target embeddings
+</span><span class="k">for</span> <span class="n">tid</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+    <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">tid</span> <span class="o">&lt;</span> <span class="n">E</span><span class="p">.</span><span class="nf">size</span><span class="p">(</span><span class="mi">0</span><span class="p">):</span>
+        <span class="n">E</span><span class="p">[</span><span class="n">tid</span><span class="p">].</span><span class="nf">zero_</span><span class="p">()</span>
+
+<span class="c1"># Return modified weights
+</span><span class="n">PATCH</span> <span class="o">=</span> <span class="p">{</span><span class="n">token_embedding</span><span class="p">:</span> <span class="n">E</span><span class="p">}</span></code></pre></figure>
+
+
+</div>
+
+<div class="wsp-code-description">
+    <strong>Intervention site:</strong> Text encoder.
+    <br />
+    <strong>Mechanism:</strong> Direct zeroing of
+    target token embeddings.
+    <br /><br />
+    Suppresses lexical access to the target
+    concept without explicitly modifying its
+    contextual visual representations.
+</div>
+
+</div>
+
+<!-- RIGHT: SUBSPACE INTERVENTION -->
+
+<div class="wsp-code-card">
+
+<div class="wsp-code-header subspace">
+    <div class="wsp-code-title">
+        (b) Contextual Subspace Suppression
+    </div>
+  
+</div>
+
+<div class="wsp-code-body">
+
+
+<figure class="highlight"><pre><code class="language-python" data-lang="python"><span class="c1"># Construct target subspace
+</span><span class="n">V</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="nf">stack</span><span class="p">(</span><span class="n">vecs</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Remove motorcycle direction
+</span><span class="n">V</span> <span class="o">=</span> <span class="n">V</span> <span class="o">-</span> <span class="n">m_hat</span><span class="p">[:,</span> <span class="bp">None</span><span class="p">]</span> <span class="o">@</span> <span class="p">(</span>
+    <span class="n">m_hat</span><span class="p">[</span><span class="bp">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">@</span> <span class="n">V</span>
+<span class="p">)</span>
+
+<span class="c1"># Discover low-rank basis
+</span><span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vh</span> <span class="o">=</span> <span class="n">torch</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">svd</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="n">U</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">r</span><span class="p">]</span>  <span class="c1"># r &lt;= 4
+</span>
+<span class="c1"># Suppress target subspace
+</span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">attn2_to_v_names</span><span class="p">:</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">W</span><span class="p">[</span><span class="n">name</span><span class="p">].</span><span class="nf">clone</span><span class="p">()</span>
+    <span class="n">PATCH</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">A</span> <span class="o">-</span> <span class="mf">0.7</span><span class="o">*</span><span class="n">A</span><span class="nd">@U@U.T</span></code></pre></figure>
+
+
+</div>
+
+<div class="wsp-code-description">
+    <strong>Intervention site:</strong>
+    U-Net and text encoder.
+    <br />
+    <strong>Mechanism:</strong> Low-rank subspace
+    projection and token embedding suppression.
+    <br /><br />
+    Attempts to suppress contextual target
+    representations while preserving a related
+    concept, motorcycle.
+</div>
+
+</div>
+
+</div>
+
+<figcaption style="
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: justify;
+    margin-top: 12px;
+">
+    <strong>Figure 7: Examples of Editor-generated weight-space
+    programs for bicycle unlearning.</strong>
+    Independent Editor trials discover substantially
+    different intervention mechanisms for the same
+    unlearning objective. (a) A lexical intervention
+    that zeros the token embeddings associated with
+    bicycle and bike. (b) A contextual intervention
+    that constructs a target subspace, orthogonalizes
+    it against a related concept, and applies partial
+    projection to cross-attention value matrices.
+    The programs are condensed for readability and
+    illustrate candidate interventions explored by
+    the Editor rather than necessarily validated
+    final solutions.
+</figcaption>
+
+</figure>
+<h3 id="6-exploring-alternative-hypotheses-is-as-important-as-refining-existing-ones">6. Exploring alternative hypotheses is as important as refining existing ones</h3>
+
+<p>We observe that refining an intervention based on feedback from the Tester does not necessarily lead to better solutions. Further modifications often improve concept suppression at the expense of retention, limiting the overall effectiveness of the intervention. Interestingly, the majority of the selected interventions originate from independent hypotheses rather than successive refinements of existing ones. This suggests that the strength of WSP lies not merely in its ability to refine an intervention through feedback, but also in its ability to explore fundamentally different ways of manipulating the weight space (See Figure 6, 7).</p>
 
 <h2 id="future-scope">Future Scope</h2>
 
@@ -1397,7 +1600,7 @@ or editing algorithms. Decisions about where and how to
 intervene are left entirely to the Editor.
 
 Return JSON only.</code></pre>
-</details>]]></content><author><name>Anonymous</name></author><summary type="html"><![CDATA[We investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and tends to compromise retention and generative quality through larger weight edits. Our findings highlight the importance of exploring alternative hypotheses and motivate experience-driven weight-space programming.]]></summary></entry><entry><title type="html">a post with marimo snippets</title><link href="https://iclr-blogposts.github.io/2027/blog/marimo/" rel="alternate" type="text/html" title="a post with marimo snippets" /><published>2025-04-28T12:00:00+00:00</published><updated>2025-04-28T12:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/marimo</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/marimo/"><![CDATA[<p><a href="https://marimo.io">marimo</a> notebooks can run Python directly in the reader’s browser. Opt a page in from its front matter:</p>
+</details>]]></content><author><name>Anonymous</name></author><summary type="html"><![CDATA[We introduce UnWSP to investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Our experiments across object, artwork, and NSFW unlearning reveal recurring intervention patterns, lexical shortcuts, and the limitations of larger weight edits, highlighting the importance of exploring alternative hypotheses and motivating experience-driven weight-space programming for concept unlearning.]]></summary></entry><entry><title type="html">a post with marimo snippets</title><link href="https://iclr-blogposts.github.io/2027/blog/marimo/" rel="alternate" type="text/html" title="a post with marimo snippets" /><published>2025-04-28T12:00:00+00:00</published><updated>2025-04-28T12:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/marimo</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/marimo/"><![CDATA[<p><a href="https://marimo.io">marimo</a> notebooks can run Python directly in the reader’s browser. Opt a page in from its front matter:</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">layout</span><span class="pi">:</span> <span class="s">post</span>
