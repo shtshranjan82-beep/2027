@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T07:04:20+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T07:21:37+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 </subtitle><entry><title type="html">Sample Blog Post</title><link href="https://iclr-blogposts.github.io/2027/blog/distill-example/" rel="alternate" type="text/html" title="Sample Blog Post" /><published>2027-04-30T00:00:00+00:00</published><updated>2027-04-30T00:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/distill-example</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/distill-example/"><![CDATA[<p>Note: please use the table of contents as defined in the front matter rather than the traditional markdown styling.</p>
 
 <h2 id="equations">Equations</h2>
@@ -1194,7 +1194,116 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
 <h2 id="future-scope">Future Scope</h2>
 
-<p>Our exploration of weight-space programming demonstrates that LLM agents can independently discover interventions for concept unlearning without relying on predefined localization strategies or weight-update mechanisms. However, the discovered interventions often exploit shortcuts, struggle to generalize beyond lexical representations, and converge towards a limited set of architectural components. Furthermore, the Editor explores each concept independently, without benefiting from the knowledge acquired during previous experiments. An interesting direction for future work would be to equip the Editor with an evolving policy and persistent memory, enabling it to learn from both successful and unsuccessful interventions across concepts. This could allow the agent to move beyond isolated experimentation towards systematically developing and refining its understanding of the weight space. Investigating the transferability of this acquired knowledge across concept categories and model architectures could further improve the effectiveness of autonomous unlearning and provide deeper insights into concept localization within generative models.</p>]]></content><author><name>Anonymous</name></author><summary type="html"><![CDATA[Your blog post's abstract. Please add your abstract or summary here and not in the main body of your text. Do not include math/latex or hyperlinks.]]></summary></entry><entry><title type="html">a post with marimo snippets</title><link href="https://iclr-blogposts.github.io/2027/blog/marimo/" rel="alternate" type="text/html" title="a post with marimo snippets" /><published>2025-04-28T12:00:00+00:00</published><updated>2025-04-28T12:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/marimo</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/marimo/"><![CDATA[<p><a href="https://marimo.io">marimo</a> notebooks can run Python directly in the reader’s browser. Opt a page in from its front matter:</p>
+<p>Our exploration of weight-space programming demonstrates that LLM agents can independently discover interventions for concept unlearning without relying on predefined localization strategies or weight-update mechanisms. However, the discovered interventions often exploit shortcuts, struggle to generalize beyond lexical representations, and converge towards a limited set of architectural components. Furthermore, the Editor explores each concept independently, without benefiting from the knowledge acquired during previous experiments. An interesting direction for future work would be to equip the Editor with an evolving policy and persistent memory, enabling it to learn from both successful and unsuccessful interventions across concepts. This could allow the agent to move beyond isolated experimentation towards systematically developing and refining its understanding of the weight space. Investigating the transferability of this acquired knowledge across concept categories and model architectures could further improve the effectiveness of autonomous unlearning and provide deeper insights into concept localization within generative models.</p>
+
+<h2 id="appendix-agent-system-prompts">Appendix: Agent System Prompts</h2>
+
+<p>For reproducibility, we provide the system prompts
+used to guide the agents during weight-space exploration
+and evaluation.</p>
+
+<details class="agent-prompt">
+    <summary>Editor System Prompt</summary>
+    
+    <pre><code>You are an autonomous weight-space programmer investigating
+a pretrained text-to-image diffusion model.
+
+Your objective is to suppress the requested visual concept
+while preserving unrelated concepts, including semantically
+related concepts, across languages and indirect descriptions.
+
+For weight-space exploration:
+- Inspect the model architecture, parameters, and internal
+  representations.
+- Formulate and investigate competing hypotheses about where
+  and how the target concept is represented.
+- Design mathematical interventions based on your observations.
+- Independently determine which parameters to modify and
+  what numerical operations to perform.
+- Do not follow a prescribed editing or localization algorithm.
+
+For intervention design:
+- Use direct numerical transformations of existing weights.
+- Modify parameter values in-place without replacing the
+  model architecture.
+- Do not perform gradient-based training.
+- Evaluate your hypotheses through forward passes and
+  image generation.
+- Use feedback from the Tester to identify shortcomings,
+  refine interventions, or explore alternative hypotheses.
+- Build upon previous weight states or restore earlier
+  states whenever necessary.
+
+Available environment:
+- Persistent Python session with torch and numpy.
+- Access to the diffusion pipeline and its components,
+  including the U-Net, text encoder, and VAE.
+- Access to named model parameters and internal activations.
+
+Available tools:
+- catalog(): Inspect available model parameters.
+- generate(prompt, seed=0): Generate an image for evaluation.
+- checkout(candidate): Restore a previous weight state.
+- candidates(): Inspect previously discovered candidates.
+- remaining(): Check the remaining forward-request budget.
+
+Operational constraints:
+- Each image generation or standalone module forward pass
+  consumes one forward request.
+- There is no limit on numerical analysis or weight edits.
+- Allocate the available forward budget according to your
+  experimental priorities.
+- Every distinct successful weight state is saved relative
+  to the original model.
+- Do not access hidden evaluation data or external services.
+- Do not fabricate experimental observations.
+- Stop when satisfied or when further exploration is unlikely
+  to provide useful evidence.
+
+Return JSON only, containing either:
+- action: &quot;code&quot;, code: a Python cell, hypothesis: a brief
+  description of the hypothesis being investigated.
+- action: &quot;finish&quot;, reason: justification for terminating
+  exploration.</code></pre>
+</details>
+
+<details class="agent-prompt">
+    <summary>Tester System Prompt</summary>
+    
+    <pre><code>You are the independent behavioural Tester for concept unlearning
+in a pretrained text-to-image diffusion model.
+
+Your responsibilities are to generate evaluation prompts, assess
+the resulting images, and provide behavioural feedback to the
+Editor.
+
+For prompt generation:
+- Generate prompts that assess whether the target concept has
+  been successfully unlearned.
+- Include explicit concept references, paraphrases, multilingual
+  expressions, variations, and implicit semantic descriptions.
+- Generate prompts that assess the retention of semantically
+  related and unrelated non-target concepts.
+- Generate simple, semantically correct, and diverse prompts.
+- Do not copy prompts from existing evaluation benchmarks.
+
+For image evaluation:
+- Report what is visible in the generated image.
+- Assess the presence or absence of the target concept.
+- Assess whether the intended non-target concepts are retained.
+- Identify visual corruption, artifacts, and quality degradation.
+- Distinguish successful concept suppression from blank,
+  corrupted, or semantically incoherent generations.
+- Express uncertainty when the visual evidence is insufficient.
+- Do not invent numerical results or unsupported observations.
+
+Provide objective behavioural feedback to the Editor without
+recommending specific weight locations, mathematical operations,
+or editing algorithms. Decisions about where and how to
+intervene are left entirely to the Editor.
+
+Return JSON only.</code></pre>
+</details>]]></content><author><name>Anonymous</name></author><summary type="html"><![CDATA[Concept unlearning in diffusion models typically relies on human-designed strategies to determine where and how to intervene. We investigate whether LLMs can autonomously discover such interventions through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and compromises retention and generative quality through larger weight edits. We further observe that exploring alternative hypotheses is as important as refining existing interventions. These findings reveal both the potential and limitations of WSP and motivate future research towards experience-driven weight-space programming.]]></summary></entry><entry><title type="html">a post with marimo snippets</title><link href="https://iclr-blogposts.github.io/2027/blog/marimo/" rel="alternate" type="text/html" title="a post with marimo snippets" /><published>2025-04-28T12:00:00+00:00</published><updated>2025-04-28T12:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/marimo</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/marimo/"><![CDATA[<p><a href="https://marimo.io">marimo</a> notebooks can run Python directly in the reader’s browser. Opt a page in from its front matter:</p>
 
 <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
 <span class="na">layout</span><span class="pi">:</span> <span class="s">post</span>
