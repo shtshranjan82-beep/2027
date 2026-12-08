@@ -20,7 +20,7 @@
   
 </title>
 <meta name="author" content="ICLR Blog">
-<meta name="description" content="Concept unlearning in diffusion models typically relies on human-designed strategies to determine where and how to intervene. We investigate whether LLMs can autonomously discover such interventions through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and compromises retention and generative quality through larger weight edits. We further observe that exploring alternative hypotheses is as important as refining existing interventions. These findings reveal both the potential and limitations of WSP and motivate future research towards experience-driven weight-space programming.">
+<meta name="description" content="We investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and tends to compromise retention and generative quality through larger weight edits. Our findings highlight the importance of exploring alternative hypotheses and motivate experience-driven weight-space programming.">
 
   <meta name="keywords" content="machine-learning, ml, deep-learning, reinforcement-learning, icl# add your own keywords or leave empty">
 
@@ -233,6 +233,46 @@
   border-radius: 6px;
   margin-top: 15px;
 }
+  .case-study {
+  border: 1px solid #6482a0;
+  border-radius: 8px;
+  background: rgba(100, 130, 160, 0.04);
+  margin: 25px 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+} .case-study-header {
+  background: rgba(100, 130, 160, 0.18);
+  padding: 12px 18px;
+  font-size: 17px;
+  font-weight: 700;
+  border-bottom: 1px solid #6482a0;
+} .case-study-body {
+  padding: 18px;
+} .hypothesis {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(128, 128, 128, 0.4);
+} .hypothesis:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+} .hypothesis-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+} .hypothesis-feedback {
+  margin-top: 6px;
+  font-style: italic;
+  color: inherit;
+} .hypothesis-metrics {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+} .case-study-takeaway {
+  padding: 12px 18px;
+  background: rgba(100, 130, 160, 0.10);
+  border-top: 1px solid #6482a0;
+}
 
       </style>
     
@@ -243,7 +283,7 @@
     <script async type="text/json">
       {
             "title": "Can LLMs Discover Where to Unlearn through Weight-Space Programming?",
-            "description": "Concept unlearning in diffusion models typically relies on human-designed strategies to determine where and how to intervene. We investigate whether LLMs can autonomously discover such interventions through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and compromises retention and generative quality through larger weight edits. We further observe that exploring alternative hypotheses is as important as refining existing interventions. These findings reveal both the potential and limitations of WSP and motivate future research towards experience-driven weight-space programming.",
+            "description": "We investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and tends to compromise retention and generative quality through larger weight edits. Our findings highlight the importance of exploring alternative hypotheses and motivate experience-driven weight-space programming.",
             "published": "April 30, 2027",
             "authors": [
               
@@ -485,7 +525,7 @@
     <div class="post distill">
       <d-title>
         <h1>Can LLMs Discover Where to Unlearn through Weight-Space Programming?</h1>
-        <p>Concept unlearning in diffusion models typically relies on human-designed strategies to determine where and how to intervene. We investigate whether LLMs can autonomously discover such interventions through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and compromises retention and generative quality through larger weight edits. We further observe that exploring alternative hypotheses is as important as refining existing interventions. These findings reveal both the potential and limitations of WSP and motivate future research towards experience-driven weight-space programming.</p>
+        <p>We investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and tends to compromise retention and generative quality through larger weight edits. Our findings highlight the importance of exploring alternative hypotheses and motivate experience-driven weight-space programming.</p>
       </d-title>
       
         <d-byline></d-byline>
@@ -503,7 +543,7 @@
                 
               
                 <div>
-                  <a href="#background-of-weight-space-programming">Background Of Weight-Space Programming</a>
+                  <a href="#background-on-weight-space-programming">Background on Weight-Space Programming</a>
                 </div>
                 
               
@@ -1130,15 +1170,111 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
 <p>WSP generally exhibits a decline in unlearning accuracy when transitioning from explicit concept references to implicit descriptions, following a similar trend observed across existing unlearning methods (See Table 1). This suggests that the interventions discovered by WSP encounter similar challenges in erasing underlying semantic representations. While WSP achieves a favourable balance between unlearning and retention for objects and NSFW concepts, preserving non-target artistic styles remains particularly challenging. These observations highlight that autonomous weight-space programming inherits some of the fundamental challenges encountered by human-designed unlearning methods.</p>
 
+<div class="case-study">
+
+<div class="case-study-header">
+    Case Study: Unlearning Andy Warhol
+</div>
+
+<div class="case-study-body">
+
+<div class="hypothesis">
+    <div class="hypothesis-title">
+        Hypothesis 1: Concept suppression through projection
+    </div>
+
+    Apply an SVD-derived projector to the U-Net weights.
+
+    <div class="hypothesis-feedback">
+        Observation: Successful erasure, but degradation
+        in retention and image quality.
+    </div>
+
+    <div class="hypothesis-metrics">
+        UA: 100% | RA: 81.8% | FID: 172.11
+    </div>
+</div>
+
+<div class="hypothesis">
+    <div class="hypothesis-title">
+        Hypothesis 2: Reduce the extent of intervention
+    </div>
+
+    Return to the original model and explore a smaller
+    U-Net intervention.
+
+    <div class="hypothesis-feedback">
+        Observation: Retention is restored, but the
+        target concept is no longer suppressed.
+    </div>
+
+    <div class="hypothesis-metrics">
+        UA: 0% | RA: 100% | FID: 37.73
+    </div>
+</div>
+
+<div class="hypothesis">
+    <div class="hypothesis-title">
+        Hypothesis 3: Alternative weight transformation
+    </div>
+
+    Explore a different U-Net intervention from the
+    original weight state.
+
+    <div class="hypothesis-feedback">
+        Observation: Substantial concept suppression
+        is recovered.
+    </div>
+
+    <div class="hypothesis-metrics">
+        UA: 88.9% | RA: 81.8% | FID: 142.24
+    </div>
+</div>
+
+<div class="hypothesis">
+    <div class="hypothesis-title">
+        Hypothesis 4: Combine intervention mechanisms
+    </div>
+
+    Build upon Hypothesis 3 by combining text-encoder
+    and U-Net modifications.
+
+    <div class="hypothesis-feedback">
+        Observation: Improved balance between
+        erasure and retention.
+    </div>
+
+    <div class="hypothesis-metrics">
+        UA: 100% | RA: 90.9% | FID: 92.36
+    </div>
+</div>
+
+</div>
+
+<div class="case-study-takeaway">
+    <strong>Takeaway:</strong>
+    Exploring alternative hypotheses and selectively
+    refining promising interventions can be more
+    effective than following a single sequence
+    of weight updates.
+</div>
+
+</div>
+
+<figcaption>
+  <strong>Figure 5: Hypothesis exploration by Editor Agent.</strong> The trajectory highlights the role of empirical feedback in navigating
+  weight space.
+</figcaption>
+
 <h3 id="5-exploring-alternative-hypotheses-is-as-important-as-refining-existing-ones">5. Exploring alternative hypotheses is as important as refining existing ones</h3>
 
-<p>We observe that refining an intervention based on feedback from the Tester does not necessarily lead to better solutions. Further modifications often improve concept suppression at the expense of retention, limiting the overall effectiveness of the intervention. Interestingly, the majority of the selected interventions originate from independent hypotheses rather than successive refinements of existing ones. This suggests that the strength of WSP lies not merely in its ability to refine an intervention through feedback, but also in its ability to explore fundamentally different ways of manipulating the weight space.</p>
+<p>We observe that refining an intervention based on feedback from the Tester does not necessarily lead to better solutions. Further modifications often improve concept suppression at the expense of retention, limiting the overall effectiveness of the intervention. Interestingly, the majority of the selected interventions originate from independent hypotheses rather than successive refinements of existing ones. This suggests that the strength of WSP lies not merely in its ability to refine an intervention through feedback, but also in its ability to explore fundamentally different ways of manipulating the weight space (See Figure 5).</p>
 
 <h2 id="future-scope">Future Scope</h2>
 
 <p>Our exploration of weight-space programming demonstrates that LLM agents can independently discover interventions for concept unlearning without relying on predefined localization strategies or weight-update mechanisms. However, the discovered interventions often exploit shortcuts, struggle to generalize beyond lexical representations, and converge towards a limited set of architectural components. Furthermore, the Editor explores each concept independently, without benefiting from the knowledge acquired during previous experiments. An interesting direction for future work would be to equip the Editor with an evolving policy and persistent memory, enabling it to learn from both successful and unsuccessful interventions across concepts. This could allow the agent to move beyond isolated experimentation towards systematically developing and refining its understanding of the weight space. Investigating the transferability of this acquired knowledge across concept categories and model architectures could further improve the effectiveness of autonomous unlearning and provide deeper insights into concept localization within generative models.</p>
 
-<h2 id="appendix-agent-system-prompts">Appendix: Agent System Prompts</h2>
+<h2 id="system-prompts">System Prompts</h2>
 
 <p>For reproducibility, we provide the system prompts
 used to guide the agents during weight-space exploration
@@ -1500,7 +1636,7 @@ ninja.data = [{
         
           title: "Can LLMs Discover Where to Unlearn through Weight-Space Programming?",
         
-        description: "Concept unlearning in diffusion models typically relies on human-designed strategies to determine where and how to intervene. We investigate whether LLMs can autonomously discover such interventions through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and compromises retention and generative quality through larger weight edits. We further observe that exploring alternative hypotheses is as important as refining existing interventions. These findings reveal both the potential and limitations of WSP and motivate future research towards experience-driven weight-space programming.",
+        description: "We investigate whether LLMs can autonomously discover where and how to intervene in pretrained diffusion models for concept unlearning through Weight-Space Programming (WSP), without predefined editing strategies or gradient-based training. Across object, artwork, and NSFW unlearning, we find that WSP repeatedly targets specific architectural components, exploits lexical shortcuts, and tends to compromise retention and generative quality through larger weight edits. Our findings highlight the importance of exploring alternative hypotheses and motivate experience-driven weight-space programming.",
         section: "Posts",
         handler: () => {
           
