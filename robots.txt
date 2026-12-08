@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://iclr-blogposts.github.io/2027/sitemap.xml
+Sitemap: http://0.0.0.0:8080/2027/sitemap.xml
