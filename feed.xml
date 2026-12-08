@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T11:21:23+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://iclr-blogposts.github.io/2027/feed.xml" rel="self" type="application/atom+xml" /><link href="https://iclr-blogposts.github.io/2027/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-08T11:26:50+00:00</updated><id>https://iclr-blogposts.github.io/2027/feed.xml</id><title type="html">ICLR Blogposts 2027</title><subtitle>A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
 </subtitle><entry><title type="html">Sample Blog Post</title><link href="https://iclr-blogposts.github.io/2027/blog/distill-example/" rel="alternate" type="text/html" title="Sample Blog Post" /><published>2027-04-30T00:00:00+00:00</published><updated>2027-04-30T00:00:00+00:00</updated><id>https://iclr-blogposts.github.io/2027/blog/distill-example</id><content type="html" xml:base="https://iclr-blogposts.github.io/2027/blog/distill-example/"><![CDATA[<p>Note: please use the table of contents as defined in the front matter rather than the traditional markdown styling.</p>
 
 <h2 id="equations">Equations</h2>
@@ -666,7 +666,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
 <p>The interventions proposed by the Editor are applied to the diffusion model, and the resulting generations are evaluated by the Tester. To investigate whether unlearning extends beyond the explicit name of the target concept, the Tester evaluates the model using paraphrases, multilingual prompts, and implicit descriptions of the concept. It also examines whether semantically related and unrelated concepts are retained.</p>
 
-<p>Tester, using the vision capabilities of GPT-5, assesses the generated images during exploration, providing observations about concept erasure, retention, and visual coherence. To quantitatively compare the discovered interventions, Following SurgUn <d-cite key="ranjan2026forgetting">\</d-cite>, we measure Unlearning Accuracy (UA) and Retaining Accuracy (RA) and use their harmonic mean (HM) to quantify the balance between concept erasure and retention:</p>
+<p>Tester, using the vision capabilities of GPT-5, assesses the generated images during exploration, providing observations about concept erasure, retention, and visual coherence. To quantitatively compare the discovered interventions, Following SurgUn <d-cite key="ranjan2026forgetting"></d-cite>, we measure Unlearning Accuracy (UA) and Retaining Accuracy (RA) and use their harmonic mean (HM) to quantify the balance between concept erasure and retention:</p>
 
 \[\mathrm{HM}(\theta') =
 \frac{2 \cdot \mathrm{UA}(\theta') \cdot \mathrm{RA}(\theta')}
@@ -1064,7 +1064,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
 
                 // Identify the method column
                 const methodIndex = cells.findIndex(cell =>
-                    /^(SD\s*v?1\.4|CA|ESD|UCE|MACE|WSP)/i
+                    /^(SD\s*v?1\.4|CA|ESD|UCE|MACE|UnWSP)/i
                     .test(cell.textContent.trim())
                 );
 
@@ -1233,7 +1233,7 @@ before deciding how to intervene.</strong> <d-cite key="basu2024localizing,cassa
     </figcaption>
 </figure>
 
-<h3 id="4-larger-weight-edits-leads-to-poor-unlearning">4. Larger weight edits leads to poor unlearning</h3>
+<h3 id="4-larger-weight-edits-can-compromise-retention">4. Larger weight edits can compromise retention</h3>
 
 <p>The extent of weight modification exhibits a negative correlation with changes in retention accuracy (Spearman’s ρ = −0.535), while showing almost no correlation with unlearning accuracy (ρ = 0.046) (See Figure 6). Furthermore, larger weight-space interventions are associated with higher FID scores (Spearman’s ρ = 0.720), suggesting greater disruption of the model’s ability to generate non-target concepts. These observations suggest that the effectiveness of unlearning depends more on the location and nature of the intervention than on its extent, with larger modifications potentially introducing collateral damage.</p>
 
